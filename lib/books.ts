@@ -34,10 +34,10 @@ const FALLBACK_BOOKS: FeaturedBook[] = [
   {
     id: "the-fourteenth-month",
     title: "十四月",
-    subtitle: "九月一日清晨掌心凭空多出的半枚黄铜断扣，把高二少女浅井弥生拖进了一场跨越四百三十九天的静默回响。",
+    subtitle: "九月一日清晨掌心多出的半枚黄铜断扣，把高二少女浅井弥生卷入跨越四百三十九天的回响。",
     status: "已完结",
-    updated: "2026-11-27",
-    wordCount: 281829,
+    updated: "2026-11-28",
+    wordCount: 230986,
     tags: ["日系轻文学", "都市悬疑", "长篇"],
   },
   {
