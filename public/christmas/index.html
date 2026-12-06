@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>冬夜圣诞树八音盒</title>
+    <script type="module" crossorigin src="/christmas/assets/index-ec-BbmMJ.js"></script>
+    <link rel="stylesheet" crossorigin href="/christmas/assets/index-CuUrbEUi.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene-canvas"></canvas>
+
+      <header class="hud-header" id="hud-header">
+        <div class="title-wrap">
+          <span class="badge-dot" aria-hidden="true"></span>
+          <h1>冬夜圣诞树八音盒</h1>
+        </div>
+        <p class="hint-line">
+          左键旋转 · 滚轮缩放 · 右键平移 · 点击树上挂饰与右侧发条可互动
+        </p>
+      </header>
+
+      <div class="toast-banner" id="toast-banner" role="status" aria-live="polite"></div>
+
+      <nav class="hud-dock" id="hud-dock" aria-label="八音盒控制面板">
+        <div class="dock-row dock-row-main">
+          <button type="button" class="ctrl-btn ctrl-primary" id="btn-play" title="播放/暂停八音盒旋转与音乐">
+            <span class="btn-icon" id="icon-play">▶</span>
+            <span id="label-play">上弦播放</span>
+          </button>
+
+          <button type="button" class="ctrl-btn" id="btn-melody" title="切换八音盒曲目">
+            <span class="btn-label-muted">曲目</span>
+            <span id="label-melody">平安夜</span>
+          </button>
+
+          <button type="button" class="ctrl-btn" id="btn-dome" title="罩上或摘下玻璃雪景罩">
+            <span class="btn-label-muted">玻璃罩</span>
+            <span id="label-dome">已罩上</span>
+          </button>
+
+          <button type="button" class="ctrl-btn" id="btn-lights" title="切换树灯模式">
+            <span class="btn-label-muted">灯串</span>
+            <span id="label-lights">暖金烛光</span>
+          </button>
+
+          <button type="button" class="ctrl-btn" id="btn-snow" title="调节冬夜飘雪密度">
+            <span class="btn-label-muted">飘雪</span>
+            <span id="label-snow">微雪</span>
+          </button>
+
+          <div class="dock-divider" aria-hidden="true"></div>
+
+          <button type="button" class="ctrl-btn" id="btn-export" title="导出 3D 模型 (.glb)">
+            导出 .glb
+          </button>
+
+          <button type="button" class="ctrl-btn ctrl-icon-only" id="btn-toggle-hud" title="收起/展开控制栏">
+            收起
+          </button>
+        </div>
+
+        <div class="dock-row dock-row-presets" role="group" aria-label="视角预设">
+          <span class="preset-caption">机位</span>
+          <button type="button" class="preset-btn is-active" data-preset="full">全景</button>
+          <button type="button" class="preset-btn" data-preset="crown">树冠细节</button>
+          <button type="button" class="preset-btn" data-preset="star">树顶之星</button>
+          <button type="button" class="preset-btn" data-preset="cabin">雪夜木屋</button>
+          <button type="button" class="preset-btn" data-preset="key">底座发条</button>
+        </div>
+      </nav>
+
+      <button type="button" class="hud-restore-btn" id="btn-restore-hud" hidden>
+        展开控制栏
+      </button>
+    </div>
+
+  </body>
+</html>
