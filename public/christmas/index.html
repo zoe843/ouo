@@ -4,11 +4,19 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
     <title>冬夜圣诞树八音盒</title>
-    <script type="module" crossorigin src="/christmas/assets/index-ec-BbmMJ.js"></script>
-    <link rel="stylesheet" crossorigin href="/christmas/assets/index-CuUrbEUi.css">
+    <script type="module" crossorigin src="/christmas/assets/index-C5jGpQZB.js"></script>
+    <link rel="modulepreload" crossorigin href="/christmas/assets/three--wcNQMrl.js">
+    <link rel="stylesheet" crossorigin href="/christmas/assets/index-XeepijvL.css">
   </head>
   <body>
     <div id="app">
+      <div class="loading-veil" id="loading-veil" aria-live="polite">
+        <div class="loading-inner">
+          <span class="loading-star" aria-hidden="true"></span>
+          <p>正在点亮冬夜八音盒...</p>
+        </div>
+      </div>
+
       <canvas id="scene-canvas"></canvas>
 
       <header class="hud-header" id="hud-header">
