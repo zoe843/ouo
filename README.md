@@ -22,6 +22,8 @@ npm run dev
 
 推送到 GitHub 后，Vercel 自动部署。
 
+首页、随笔、照片和碎碎念在构建时生成。`app/fonts/huiwen-display.woff2` 包含当前站点标题和引用用到的汇文明朝字形，新内容遇到未包含的字形会自动使用系统字体。首页封面的不同尺寸在 `public/images/`，替换封面时同步更新这些版本。
+
 ## 碎碎念手机发布（/post）
 
 手机浏览器打开 `https://www.rainbloom.xin/post`（建议「添加到主屏幕」，像小 App 一样用），写一句话即可发布，一两分钟后出现在碎碎念页。终端脚本 `scripts/murmur.py` 仍然可用，两者互不影响。

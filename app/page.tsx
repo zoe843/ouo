@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import localFont from "next/font/local";
 import type { Metadata } from "next";
 import { getRecentEssays } from "@/lib/essays";
 import { getAllPhotos, getRecentPhotos } from "@/lib/photos";
@@ -7,6 +8,16 @@ import { getRecentMurmurs } from "@/lib/murmurs";
 import { formatWordCount, getFeaturedBooks } from "@/lib/books";
 import EssayCard from "@/components/EssayCard";
 import styles from "./home.module.css";
+
+const titleFont = localFont({
+  src: "../public/fonts/zhimangxing-title.woff",
+  weight: "400",
+  display: "swap",
+  adjustFontFallback: false,
+  fallback: ["serif"],
+});
+
+const windowImage = "/images/night-flight-xiamen-enhanced";
 
 export const dynamic = "force-static";
 
@@ -28,7 +39,7 @@ export default async function HomePage() {
       <section className={styles.hero} aria-labelledby="home-title">
         <div className={styles.greeting}>
           <p className={styles.verse}>相寻梦里路，飞雨落花中</p>
-          <h1 id="home-title" className={styles.title}>雨落花庭</h1>
+          <h1 id="home-title" className={`${styles.title} ${titleFont.className}`}>雨落花庭</h1>
           <p className={styles.subtitle}>听雨，记事，偶尔看花。</p>
           <p className={styles.intro}>一些随笔，一些照片，<br />还有日子里零零碎碎的念头。</p>
           <div className={styles.heroLinks}>
@@ -40,9 +51,14 @@ export default async function HomePage() {
         {windowPhoto && (
           <Link prefetch={false} className={styles.windowLink} href="/photos" aria-label={`翻开相册：${windowPhoto.title}`}>
             <figure className={styles.window}>
-              <div className={styles.windowImage}>
-                <Image src="/images/night-flight-xiamen-enhanced.webp" alt={`${windowPhoto.title}（清晰增强版）`} width={1200} height={900} loading="eager" fetchPriority="high" />
-              </div>
+              <picture className={styles.windowImage}>
+                <source
+                  type="image/webp"
+                  srcSet={`${windowImage}-480.webp 480w, ${windowImage}-800.webp 800w, ${windowImage}-960.webp 960w, ${windowImage}.webp 1200w`}
+                  sizes="(max-width: 640px) min(340px, calc(84vw - 54px)), (max-width: 900px) calc(45.45vw - 72px), (max-width: 1104px) calc(45.45vw - 88px), 414px"
+                />
+                <Image src={`${windowImage}.webp`} alt={`${windowPhoto.title}（清晰增强版）`} width={1200} height={900} loading="eager" fetchPriority="high" />
+              </picture>
               <figcaption>
                 <span>{windowPhoto.title}</span>
                 <time dateTime={windowPhoto.date}>{displayDate(windowPhoto.date)}</time>

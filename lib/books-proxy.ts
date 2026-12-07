@@ -64,6 +64,7 @@ export async function proxyBookAsset(request: NextRequest, assetPath: string): P
     upstream = await fetch(`${NOVELS_ORIGIN}/${assetPath}`, {
       method: request.method === "HEAD" ? "HEAD" : "GET",
       cache: "no-store",
+      signal: AbortSignal.timeout(12000),
     });
   } catch {
     return new Response("Bad Gateway", { status: 502, headers: { "Cache-Control": "no-store" } });
@@ -84,7 +85,6 @@ export async function proxyBookAsset(request: NextRequest, assetPath: string): P
     return new Response("Bad Gateway", { status: 502, headers: { "Cache-Control": "no-store" } });
   }
 
-  const body = request.method === "HEAD" ? null : await upstream.arrayBuffer();
   const headers = new Headers();
   headers.set("Content-Type", upstream.headers.get("content-type") || fallbackContentType(assetPath));
 
@@ -97,5 +97,5 @@ export async function proxyBookAsset(request: NextRequest, assetPath: string): P
   headers.set("Cache-Control", cacheControl);
   headers.set("Vercel-CDN-Cache-Control", vercelCdnCacheControl);
 
-  return new Response(body, { status: 200, headers });
+  return new Response(request.method === "HEAD" ? null : upstream.body, { status: 200, headers });
 }

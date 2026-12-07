@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 
 const navItems: Array<{ href: string; label: string; native?: boolean }> = [
   { href: "/", label: "首页" },
@@ -15,6 +15,7 @@ const navItems: Array<{ href: string; label: string; native?: boolean }> = [
 
 export default function Header() {
   const pathname = usePathname();
+  const router = useRouter();
   return (
     <header className="site-header">
       <div className="site-header-inner">
@@ -32,8 +33,22 @@ export default function Header() {
             if (item.native) {
               return <a key={item.href} href={item.href}>{item.label}</a>;
             }
-            const isActive = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
-            return <Link prefetch={false} key={item.href} href={item.href} aria-current={isActive ? "page" : undefined}>{item.label}</Link>;
+            const isActive = pathname === item.href || pathname.startsWith(`${item.href}/`);
+            const prefetch = () => {
+              if (pathname !== item.href) router.prefetch(item.href);
+            };
+            return (
+              <Link
+                prefetch={false}
+                key={item.href}
+                href={item.href}
+                onPointerEnter={prefetch}
+                onFocus={prefetch}
+                aria-current={isActive ? "page" : undefined}
+              >
+                {item.label}
+              </Link>
+            );
           })}
         </nav>
       </div>

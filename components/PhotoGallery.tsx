@@ -103,6 +103,7 @@ export default function PhotoGallery({ series }: { series: PhotoSeries[] }) {
       const neighbor = flatPhotos[(flatIdx + offset) % flatPhotos.length];
       if (neighbor) {
         const img = new Image();
+        img.fetchPriority = "low";
         img.src = neighbor.photo.url;
       }
     }
@@ -192,10 +193,13 @@ export default function PhotoGallery({ series }: { series: PhotoSeries[] }) {
                     onClick={() => open(realSi, pi)}
                     className="group relative aspect-[4/3] rounded-lg overflow-hidden bg-[#ece5d8] border border-[#dfd6c7] card-glow transition-all duration-500 ease-out hover:-translate-y-1"
                   >
+                    {/* The gallery already uses pre-generated WebP thumbnails. */}
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={photo.thumb ?? photo.url}
                       alt={photo.title}
                       loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent flex items-end p-3">
@@ -288,10 +292,12 @@ export default function PhotoGallery({ series }: { series: PhotoSeries[] }) {
               className="max-w-[90vw] max-h-[85vh] flex flex-col items-center gap-3"
               onClick={(e) => e.stopPropagation()}
             >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={cur?.photo.url ?? ""}
                 alt={cur?.photo.title ?? ""}
                 decoding="async"
+                fetchPriority="high"
                 className="max-w-full max-h-[80vh] rounded-xl object-contain shadow-2xl"
               />
               <div className="flex flex-col items-center gap-1">

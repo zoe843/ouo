@@ -1,9 +1,18 @@
 import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import MusicPlayer from "@/components/MusicPlayer";
 import FallingPetals from "@/components/FallingPetals";
+
+const mincho = localFont({
+  src: "./fonts/huiwen-display.woff2",
+  variable: "--font-mincho",
+  weight: "400",
+  display: "swap",
+  adjustFontFallback: false,
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.rainbloom.xin"),
@@ -43,12 +52,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="zh-CN" className="h-full antialiased">
+    <html lang="zh-CN" className={`${mincho.variable} h-full antialiased`}>
       <head>
         <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
-        <link rel="preload" href="/fonts/zhimangxing-title.woff" as="font" type="font/woff" crossOrigin="anonymous" />
-        {/* eslint-disable-next-line @next/next/no-css-tags */}
-        <link rel="stylesheet" href="/fonts/huiwen/result.css" />
         <link rel="alternate" type="application/rss+xml" title="雨落花庭" href="/rss.xml" />
         <script
           type="application/ld+json"
