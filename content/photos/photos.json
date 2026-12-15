@@ -1,5 +1,111 @@
 [
   {
+    "url": "/images/photos/changan-snow-noon-1.webp",
+    "title": "雪落长安 · 午间飘雪",
+    "date": "2026-12-15",
+    "tags": [
+      "冬",
+      "雪",
+      "校园"
+    ],
+    "thumb": "/images/photos/thumbs/changan-snow-noon-1.webp",
+    "exif": "ƒ/1.9 · 1/1111s · 24mm"
+  },
+  {
+    "url": "/images/photos/changan-snow-noon-2.webp",
+    "title": "雪落长安 · 午间飘雪",
+    "date": "2026-12-15",
+    "tags": [
+      "冬",
+      "雪",
+      "校园"
+    ],
+    "thumb": "/images/photos/thumbs/changan-snow-noon-2.webp",
+    "exif": "ƒ/1.9 · 1/769s · 24mm"
+  },
+  {
+    "url": "/images/photos/changan-snow-noon-3.webp",
+    "title": "雪落长安 · 午间飘雪",
+    "date": "2026-12-15",
+    "tags": [
+      "冬",
+      "雪",
+      "校园"
+    ],
+    "thumb": "/images/photos/thumbs/changan-snow-noon-3.webp",
+    "exif": "ƒ/1.9 · 1/714s · 24mm"
+  },
+  {
+    "url": "/images/photos/changan-snow-morning-1.webp",
+    "title": "雪落长安 · 蓝调初雪",
+    "date": "2026-12-15",
+    "tags": [
+      "冬",
+      "雪",
+      "校园"
+    ],
+    "thumb": "/images/photos/thumbs/changan-snow-morning-1.webp",
+    "exif": "ƒ/1.9 · 1/263s · 39mm"
+  },
+  {
+    "url": "/images/photos/changan-snow-morning-2.webp",
+    "title": "雪落长安 · 蓝调初雪",
+    "date": "2026-12-15",
+    "tags": [
+      "冬",
+      "雪",
+      "校园"
+    ],
+    "thumb": "/images/photos/thumbs/changan-snow-morning-2.webp"
+  },
+  {
+    "url": "/images/photos/changan-snow-morning-3.webp",
+    "title": "雪落长安 · 蓝调初雪",
+    "date": "2026-12-15",
+    "tags": [
+      "冬",
+      "雪",
+      "校园"
+    ],
+    "thumb": "/images/photos/thumbs/changan-snow-morning-3.webp",
+    "exif": "ƒ/2.2 · 1/8s · 16mm"
+  },
+  {
+    "url": "/images/photos/changan-snow-morning-4.webp",
+    "title": "雪落长安 · 蓝调初雪",
+    "date": "2026-12-15",
+    "tags": [
+      "冬",
+      "雪",
+      "校园"
+    ],
+    "thumb": "/images/photos/thumbs/changan-snow-morning-4.webp",
+    "exif": "ƒ/1.9 · 1/100s · 24mm"
+  },
+  {
+    "url": "/images/photos/changan-snow-morning-5.webp",
+    "title": "雪落长安 · 蓝调初雪",
+    "date": "2026-12-15",
+    "tags": [
+      "冬",
+      "雪",
+      "校园"
+    ],
+    "thumb": "/images/photos/thumbs/changan-snow-morning-5.webp"
+  },
+  {
+    "url": "/images/photos/changan-snow-morning-6.webp",
+    "title": "雪落长安 · 蓝调初雪",
+    "date": "2026-12-15",
+    "tags": [
+      "冬",
+      "雪",
+      "校园"
+    ],
+    "thumb": "/images/photos/thumbs/changan-snow-morning-6.webp",
+    "exif": "ƒ/1.9 · 1/20s · 24mm"
+  },
+  {
     "url": "/images/photos/gaoqi-airport.webp",
     "title": "在高崎机场的最后一次",
     "date": "2026-08",
